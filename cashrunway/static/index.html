@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241e38">
+  <title>CashRunway · Invoice timing simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to simulator</a>
+  <header class="mast"><div class="wrap"><a href="/">CashRunway</a><span>Fictional print studio</span></div></header>
+  <main class="wrap" id="main">
+    <section class="intro">
+      <h1>Will cash arrive in time?</h1>
+      <p>A print studio has invoices due and payroll ahead. See how later payments change the odds of a cash shortfall.</p>
+    </section>
+    <form id="simulation" aria-label="Simulation settings">
+      <div class="controls">
+        <label>Opening cash (₹)<input id="opening" type="number" min="0" max="10000000" step="1" value="280000" required></label>
+        <label>Extra delay per invoice (days)<input id="delay" type="number" min="0" max="30" step="1" value="7" required></label>
+        <button id="run" class="primary" type="submit">Run simulation</button>
+      </div>
+      <div class="presets" aria-label="Set extra delay">
+        <button type="button" data-delay="0" aria-pressed="false">No extra delay</button>
+        <button type="button" data-delay="7" aria-pressed="true">+7 days</button>
+        <button type="button" data-delay="14" aria-pressed="false">+14 days</button>
+      </div>
+      <details>
+        <summary>Repeatability settings</summary>
+        <div class="replica">
+          <label>Trial count<input id="trials" type="number" min="50" max="2000" step="1" value="500" required></label>
+          <label>Seed<input id="seed" type="number" min="0" max="999999999" step="1" value="42" required></label>
+        </div>
+      </details>
+    </form>
+    <p class="message" id="message" role="status">Running sample simulation…</p>
+    <div id="results" hidden>
+      <section aria-label="Simulated outcomes" class="cards">
+        <article><h2>Chance of a shortfall</h2><strong id="risk"></strong><p id="risk-before"></p></article>
+        <article><h2>Lowest daily balance</h2><strong id="minimum"></strong><p id="minimum-before"></p></article>
+        <article><h2>Cash at week eight</h2><strong id="ending"></strong><p id="ending-before"></p></article>
+      </section>
+      <section class="sheet" aria-labelledby="chart-title">
+        <div class="sheet-head"><div><h2 id="chart-title">Cash at each week’s end</h2><p id="window"></p></div><p class="chart-context">Shaded range covers the middle 80% of stress outcomes at each week’s end.</p></div>
+        <ul class="legend" aria-label="Chart series">
+          <li class="key-on">Paid on time</li><li class="key-base">Typical median</li><li class="key-stress">Stressed median</li><li class="key-range">Stressed p10–p90</li>
+        </ul>
+        <canvas id="chart" role="img" aria-label="Cash balances by week. View the weekly data below for details."></canvas>
+        <details>
+          <summary>View weekly data</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Scrollable weekly cash table">
+            <table>
+              <thead><tr><th scope="col">Week ends</th><th scope="col">On time</th><th scope="col">Typical median</th><th scope="col">Stress median</th><th scope="col">Stress p10–p90</th><th scope="col">First shortfall, stress</th></tr></thead>
+              <tbody id="weekly"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <details class="schedule">
+        <summary>View scheduled invoices and expenses</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Scrollable event schedule">
+          <table><thead><tr><th scope="col">Due date</th><th scope="col">Cash event</th><th scope="col">Amount</th></tr></thead><tbody id="events"></tbody></table>
+        </div>
+      </details>
+      <p class="assumptions">Shortfall means cash closes below ₹0 on any day. Typical invoice delays are independently sampled from 0, 3, 7, or 14 days. The stress case adds your chosen delay to the same draws. Expenses are paid on schedule in both cases.</p>
+    </div>
+  </main>
+</body>
+</html>
