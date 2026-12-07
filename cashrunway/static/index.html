@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#241e38">
+  <meta name="theme-color" content="#15223d">
   <title>CashRunway · Invoice timing simulator</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
@@ -13,8 +13,8 @@
   <header class="mast"><div class="wrap"><a href="/">CashRunway</a><span>Fictional print studio</span></div></header>
   <main class="wrap" id="main">
     <section class="intro">
-      <h1>Will cash arrive in time?</h1>
-      <p>A print studio has invoices due and payroll ahead. See how later payments change the odds of a cash shortfall.</p>
+      <h1>Cash-flow scenarios</h1>
+      <p>Model the impact of delayed invoice receipts on payroll and operating cash.</p>
     </section>
     <form id="simulation" aria-label="Simulation settings">
       <div class="controls">
@@ -38,7 +38,7 @@
     <p class="message" id="message" role="status">Running sample simulation…</p>
     <div id="results" hidden>
       <section aria-label="Simulated outcomes" class="cards">
-        <article><h2>Chance of a shortfall</h2><strong id="risk"></strong><p id="risk-before"></p></article>
+        <article><h2>Chance of a shortfall</h2><strong id="risk"></strong><p id="risk-before"></p><meter id="risk-meter" min="0" max="100" value="0" aria-label="Share of stressed trials with a cash shortfall"></meter></article>
         <article><h2>Lowest daily balance</h2><strong id="minimum"></strong><p id="minimum-before"></p></article>
         <article><h2>Cash at week eight</h2><strong id="ending"></strong><p id="ending-before"></p></article>
       </section>

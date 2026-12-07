@@ -35,6 +35,7 @@ function render(data) {
   const normalRisk = rate(typical.shortfall_trials, settings.trials);
   const stressRisk = rate(stress.shortfall_trials, settings.trials);
   el("risk").textContent = percent(stressRisk);
+  el("risk-meter").value = stressRisk;
   el("risk-before").textContent = percent(normalRisk) + " typical · " + signedNumber.format(stressRisk - normalRisk) + " pp";
   el("minimum").textContent = money(stress.median_min_minor);
   el("minimum-before").textContent = "Stress median · " + money(typical.median_min_minor) + " typical";
@@ -78,8 +79,8 @@ function draw() {
   ctx.textBaseline = "middle";
   ctx.textAlign = "right";
   for (const value of [lower, (lower + upper) / 2, upper, 0]) {
-    ctx.strokeStyle = value === 0 ? "#98563d" : "#ddd5de";
-    ctx.fillStyle = value === 0 ? "#78351b" : "#625a6b";
+    ctx.strokeStyle = value === 0 ? "#9a3f2c" : "#dfe6ef";
+    ctx.fillStyle = value === 0 ? "#873a28" : "#546275";
     const pos = y(value);
     ctx.beginPath();
     ctx.moveTo(left, pos);
@@ -87,7 +88,7 @@ function draw() {
     ctx.stroke();
     ctx.fillText(money(value), left - 5, pos, left - 10);
   }
-  ctx.fillStyle = "#e1d5ed";
+  ctx.fillStyle = "#dfe7fa";
   ctx.beginPath();
   weeks.forEach((week, i) => ctx.lineTo(x(i), y(week.high)));
   for (let i = weeks.length - 1; i >= 0; i -= 1) ctx.lineTo(x(i), y(weeks[i].low));
@@ -102,16 +103,16 @@ function draw() {
     ctx.stroke();
     ctx.setLineDash([]);
   }
-  line(onTime, "#55596e", [4,3]);
-  line(usual, "#226e62");
-  line(weeks.map(week => week.mid), "#593e86");
-  ctx.strokeStyle = "#98563d";
+  line(onTime, "#5b6779", [4,3]);
+  line(usual, "#247263");
+  line(weeks.map(week => week.mid), "#3659a7");
+  ctx.strokeStyle = "#9a3f2c";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(left, y(0));
   ctx.lineTo(right, y(0));
   ctx.stroke();
-  ctx.fillStyle = "#625a6b";
+  ctx.fillStyle = "#546275";
   ctx.textAlign = "center";
   weeks.forEach((week, i) => {
     if (width >= 660 || i % 2 === 0 || i === weeks.length - 1) {
