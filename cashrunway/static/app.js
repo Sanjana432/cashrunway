@@ -47,6 +47,11 @@ function render(data) {
     date(week.date), money(onTime.weeks[i]), money(typical.weeks[i].mid), money(week.mid),
     money(week.low) + " to " + money(week.high), percent(rate(week.first_shortfalls, settings.trials)),
   ])));
+  const paired = data.paired_shortfalls;
+  el("paired").replaceChildren(...[
+    ["Both cases", paired.both], ["Stress only", paired.stress_only],
+    ["Typical only", paired.typical_only], ["Neither case", paired.neither],
+  ].map(([label, count]) => row([label, count.toLocaleString(), percent(rate(count, settings.trials))])));
   el("events").replaceChildren(...data.events.map(event => row([
     date(event.date), event.label, money(event.amount_minor),
   ])));

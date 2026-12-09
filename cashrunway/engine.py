@@ -112,12 +112,20 @@ def simulate(opening_minor=28_000_000, extra_delay=7, trials=500, seed=42):
     on_time = cash_path(events, opening_minor, [0] * invoice_count)
     first = first_negative(on_time)
     typical, stress = [], []
+    paired = {"both": 0, "stress_only": 0, "typical_only": 0, "neither": 0}
     for _ in range(trials):
         rolls = (rng.randrange(100) for _ in range(invoice_count))
         delays = [next(days for ceiling, days in DELAY_RULE if roll < ceiling) for roll in rolls]
         usual_path = cash_path(events, opening_minor, delays)
         typical.append(usual_path)
-        stress.append(cash_path(events, opening_minor, [delay + extra_delay for delay in delays]))
+        late_path = cash_path(events, opening_minor, [delay + extra_delay for delay in delays])
+        stress.append(late_path)
+        normal_shortfall = first_negative(usual_path) is not None
+        stress_shortfall = first_negative(late_path) is not None
+        if normal_shortfall:
+            paired["both" if stress_shortfall else "typical_only"] += 1
+        else:
+            paired["stress_only" if stress_shortfall else "neither"] += 1
     return {
         "settings": {"opening_minor": opening_minor, "extra_delay": extra_delay, "trials": trials, "seed": seed},
         "start": START.isoformat(),
@@ -129,6 +137,7 @@ def simulate(opening_minor=28_000_000, extra_delay=7, trials=500, seed=42):
         },
         "typical": summarize(typical, opening_minor),
         "stress": summarize(stress, opening_minor),
+        "paired_shortfalls": paired,
         "events": [{"label": event.label, "date": stamp(event.day), "amount_minor": event.amount_minor}
                    for event in events],
     }

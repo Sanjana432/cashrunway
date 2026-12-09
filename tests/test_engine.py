@@ -26,6 +26,7 @@ class SimulationTests(unittest.TestCase):
         self.assertIsNone(report["on_time"]["first_negative_date"])
         self.assertEqual(report["typical"]["shortfall_trials"], 112)
         self.assertEqual(report["stress"]["shortfall_trials"], 479)
+        self.assertEqual(report["paired_shortfalls"], {"both": 112, "stress_only": 367, "typical_only": 0, "neither": 21})
 
     def test_seed_reproduces_identical_traces(self):
         self.assertEqual(simulate(trials=50, seed=7), simulate(trials=50, seed=7))
@@ -33,6 +34,8 @@ class SimulationTests(unittest.TestCase):
     def test_no_stress_reuses_the_exact_same_paths(self):
         report = simulate(trials=50, extra_delay=0)
         self.assertEqual(report["typical"], report["stress"])
+        self.assertEqual(report["paired_shortfalls"]["stress_only"], 0)
+        self.assertEqual(report["paired_shortfalls"]["typical_only"], 0)
 
     def test_no_cash_risk_with_more_than_total_expenses(self):
         total_expenses = -sum(row.amount_minor for row in fixture() if row.amount_minor < 0)

@@ -24,3 +24,5 @@ Open [the simulator](http://127.0.0.1:8163/). At the opening balance of ₹2,80,
 ## Interview walkthrough
 
 Use the equal-seed comparison to explain reproducibility and common random draws. Then test a different seed or a larger trial count to inspect simulation noise. Explain why a business that ends the window with positive cash can still fall short before payroll. To extend the model, calibrate delay distributions on older anonymized data and evaluate whether the model’s daily cash ranges cover later observed balances.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
